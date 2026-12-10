@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Che casa mi posso permettere?</title>
+  <link rel="stylesheet" href="stile.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Che casa mi posso permettere?</h1>
+      <p>Simulazione pre-fattibilità mutuo prima casa (30 anni, tasso fisso 3,15%)</p>
+    </div>
+
+    <div class="stepper">
+      <div id="pill-1" class="step-pill active">1. Dati e casa</div>
+      <div id="pill-2" class="step-pill">2. Esito sostenibilità</div>
+    </div>
+
+    <!-- STEP 1: MODULO INPUT -->
+    <div id="screen-1">
+      <div id="banner-errore" class="banner-errore">
+        Compila i campi obbligatori evidenziati in rosso per procedere con la simulazione.
+      </div>
+
+      <form id="form-mutuo" novalidate>
+        <div class="grid-2">
+          <div class="campo" id="wrap-prezzo-casa">
+            <label for="prezzo-casa">1. Prezzo della casa che vorrei <span class="req-star">*</span></label>
+            <div class="input-wrap">
+              <span>€</span>
+              <input type="number" id="prezzo-casa" min="1" step="1000" placeholder="Es. 200000" />
+            </div>
+            <div class="error-msg" id="err-prezzo-casa">Inserisci l'importo obbligatorio della casa che desideri acquistare.</div>
+            <div class="hint">Importo obbligatorio dell'immobile</div>
+          </div>
+
+          <div class="campo" id="wrap-liquidita">
+            <label for="liquidita">2. Quanti risparmi ho? <span class="req-star">*</span></label>
+            <div class="input-wrap">
+              <span>€</span>
+              <input type="number" id="liquidita" min="0" step="500" placeholder="Es. 30000" />
+            </div>
+            <div class="error-msg" id="err-liquidita">Inserisci i risparmi disponibili (anche 0).</div>
+            <div class="hint">Liquidità da inserire nell'acquisto</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo" id="wrap-stipendio1">
+            <label for="stipendio1">3. Stipendio 1° richiedente <span class="req-star">*</span></label>
+            <div class="input-wrap">
+              <span>€</span>
+              <input type="number" id="stipendio1" min="0" step="10" placeholder="Es. 1800" />
+            </div>
+            <div class="error-msg" id="err-stipendio1">Inserisci lo stipendio mensile del 1° richiedente.</div>
+          </div>
+
+          <div class="campo" id="wrap-stipendio2">
+            <label for="stipendio2">4. Stipendio 2° richiedente</label>
+            <div class="input-wrap">
+              <span>€</span>
+              <input type="number" id="stipendio2" min="0" step="10" value="0" />
+            </div>
+            <div class="hint">Lascia 0 se richiedente singolo</div>
+          </div>
+        </div>
+
+        <div class="campo" id="wrap-altre-rate">
+          <label for="altre-rate">5. Ammontare rate di altri finanziamenti in corso</label>
+          <div class="input-wrap">
+            <span>€</span>
+            <input type="number" id="altre-rate" min="0" step="10" value="0" />
+          </div>
+          <div class="hint">Prestiti auto, cessione del quinto o rate che continueranno con il mutuo</div>
+        </div>
+
+        <div class="campo" id="wrap-abitanti">
+          <label for="abitanti">6. Quante persone andranno ad abitare nella nuova abitazione? <span class="req-star">*</span></label>
+          <input type="number" id="abitanti" class="no-prefix" min="1" max="15" step="1" value="1" />
+          <div class="error-msg" id="err-abitanti">Inserisci almeno 1 persona.</div>
+          <div class="hint">Soglia sussistenza: 1.100 € (1-2 pers.) + 350 € dalla 3ª persona</div>
+        </div>
+
+        <button type="button" id="btn-calcola" class="btn-primary">Verifica pre-fattibilità →</button>
+      </form>
+    </div>
+
+    <!-- STEP 2: ESITO -->
+    <div id="screen-2" class="hidden">
+      <div class="top-bar-step2">
+        <button type="button" id="btn-indietro" class="btn-back">← Modifica dati</button>
+        <span style="font-size: 12px; color: var(--muted); font-weight: 600;">Step 2 di 2</span>
+      </div>
+
+      <div id="box-risultato" class="risultato"></div>
+    </div>
+
+    <div class="disclaimer">
+      Simulazione orientativa a scopo informativo (durata 30 anni, tasso fisso medio di riferimento 3,15%). Non costituisce proposta contrattuale né impegno alla concessione del credito.
+    </div>
+  </div>
+
+  <script src="simulatore.js"></script>
+</body>
+</html>
