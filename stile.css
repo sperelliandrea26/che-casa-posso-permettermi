@@ -358,31 +358,54 @@ input[type="number"]:focus {
 }
 
 .box-contatti h3 {
-  margin: 0 0 10px 0;
+  margin: 0 0 6px 0;
   font-size: 15px;
   color: var(--primary);
 }
 
-.azioni-contatto {
-  display: flex;
-  justify-content: center;
+.box-contatti p {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
+.azioni-contatto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-caffe,
 .btn-mail {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  flex: 1 1 200px;
   padding: 11px 16px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-caffe {
+  background: #f59e0b;
+  color: #1f2937;
+  border: 1px solid #d97706;
+}
+
+.btn-caffe:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.btn-mail {
   background: var(--primary);
   color: #ffffff;
   border: 1px solid var(--primary);
-  transition: background-color 0.2s;
 }
 
 .btn-mail:hover {
