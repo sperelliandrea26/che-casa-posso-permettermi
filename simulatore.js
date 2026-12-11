@@ -242,6 +242,16 @@ function eseguiVerifica() {
     </div>
   `;
 
+  const oggettoMail = encodeURIComponent("Richiesta o suggerimento - Simulatore mutuo");
+  const corpoMail = encodeURIComponent(
+    `Ciao Andrea,
+
+ho utilizzato il simulatore mutuo sul sito (esito: ${testoBadge}, prezzo casa: ${formatEuro(prezzoCasa)}, mutuo stimato: ${formatEuro(mutuoNecessario)}) e vorrei lasciarti una richiesta o un suggerimento:
+
+`
+  );
+  document.getElementById("link-email").href = `mailto:sperelliandrea26@gmail.com?subject=${oggettoMail}&body=${corpoMail}`;
+
   vaiAStep2();
 }
 

@@ -348,6 +348,47 @@ input[type="number"]:focus {
   line-height: 1.55;
 }
 
+.box-contatti {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.box-contatti h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  color: var(--primary);
+}
+
+.azioni-contatto {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  transition: background-color 0.2s;
+}
+
+.btn-mail:hover {
+  background: var(--primary-hover);
+}
+
 .disclaimer {
   margin-top: 20px;
   font-size: 11px;
